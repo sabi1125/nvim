@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+html, body, main {
+  background-color: white !important;
+  color: black !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-family: 'Roboto', sans-serif !important;
+}
+
+.markdown-body {
+  background-color: white !important;
+  color: black !important;
+  margin: 0 auto !important;
+  padding: 0rem !important;
+  max-width: 100% !important; 
+  width: 100%;
+  line-height: 1.5;
+}
+
+hr {
+  margin-top: 3em;
+  margin-bottom: 3em;
+}
+table {
+  border-collapse: collapse !important;  /* Ensures borders merge nicely */
+  width: 100% !important;                 /* Optional: full width */
+}
+
+th, td {
+  border: 1px solid #333 !important;     /* Dark gray/black border */
+  padding: 8px !important;                /* Some padding for readability */
+  text-align: left !important;            /* Left-align text */
+}
+
+th {
+  background-color: #f0f0f0 !important;  /* Light gray background for headers */
+}
+
+.mermaid {
+  margin-top: 5rem !important;
+  margin-bottom: 5rem !important;
+}
