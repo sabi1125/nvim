@@ -1,6 +1,5 @@
-vim.cmd("language en_us")
 require("config.lazy")
-
+vim.g.mkdp_browser = '/mnt/c/Program Files/Google/Chrome/Application/chrome.exe'
 vim.opt.shiftwidth = 2
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
@@ -23,3 +22,4 @@ vim.opt.fillchars = "eob:·"
 vim.g.qf_buflist_split_lines = 1
 vim.opt.scrolloff = 10
 vim.opt.ignorecase = true
+vim.opt.termguicolors = true
