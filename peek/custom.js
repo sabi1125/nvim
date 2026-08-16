@@ -439,7 +439,34 @@
     if (e.key === 'Escape')          { closeModal(); return; }
     if (e.key === '<' && tocEnabled) { showToc(); }
     if (e.key === '>')               { hideToc(); }
+
+    // Native webview has no Edit menu, so macOS never forwards Cmd+C to the
+    // WKWebView's responder chain. Do the copy ourselves via the DOM.
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') {
+      var text = String(window.getSelection());
+      if (text) { copyText(text); }
+    }
   });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () { execCommandCopy(text); });
+    } else {
+      execCommandCopy(text);
+    }
+  }
+
+  function execCommandCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
 
   /* ── init ────────────────────────────────────────────── */
 
